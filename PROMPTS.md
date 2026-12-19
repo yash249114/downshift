@@ -81,4 +81,9 @@ export const IntakeRequest = z.object({ text: z.string().trim().min(10).max(2000
 1. Zod parse of the structured output. 2. On failure, one retry with the error text. 3. Still failing, timed out, rate limited, over the $5/day cap, or no API key: deterministic `fallbackParse()`, with a message telling the user to check every value. 4. If the fallback finds no volumes, the user gets the manual form.
 
 ## What I tried that didn't work
-TODO(you): real failures from your own testing, with the input that broke it. One already found while writing tests: the fallback parser read "2,000 documents" as 2 because it treated the comma as a decimal point.
+These are real failures from building and testing, not from the LLM prompt itself. The model call has not failed schema validation in my tests so far, so the retry path is covered by unit tests, not by a real Gemini failure.
+
+1. **"2,000 documents" read as 2.** The fallback parser treated the comma as a decimal point. Found while writing tests. Fix: the number regex accepts thousands separators and strips commas. Covered by test 16.
+2. **"gpt-6.2-sol" read as the wrong model with a cut-off label.** Input: "40,000 support chats a month on gpt-6.2-sol". The sentence splitter broke at the dot in "gpt-6.2", so the label became "40,000 support chats a month on gpt-6." and the loose hint `gpt` picked gpt-6.3-astra. Found by calling the live endpoint. Fix: split only on a dot followed by whitespace, and match exact catalog ids before the loose hints. Covered by test 20.
+3. **Unlisted models.** Text like "GPT-4-class" names no priced model. The prompt tells the model to choose the closest current model from the same provider at the same size and mark `modelId` as inferred, so the user is shown the guess and can change it.
+

@@ -45,7 +45,7 @@ Re-check every row before submission and update the date.
 - glm-5.3: input $1.26 / output $3.96 — https://www.together.ai/pricing — checked 2026-12-19
 - qwen3.5-9b: input $0.17 / output $0.25 — https://www.together.ai/pricing — checked 2026-12-19
 - Cached input: $0.30 / $0.234 / none listed — https://www.together.ai/pricing — checked 2026-12-19
-- Batch: not modelled; TODO(you): confirm Together batch discount on https://docs.together.ai and add if published.
+- Batch: not modelled. https://docs.together.ai/docs/batch-inference says "up to 50% lower cost" but lists only `openai/whisper-large-v3` as discounted and says "Models not listed run at standard rates"; it does not name kimi-k3, glm-5.3 or qwen3.5-9b. The fetched copy of that page was dated 2026-10-28, so re-check it before relying on this. Checked 2026-12-19.
 
 ## Meterline committed capacity
 - Flat 20% off list price, as instructed by the assignment brief (assumption, not a published price).
