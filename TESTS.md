@@ -1,6 +1,6 @@
 # Tests
 
-Run all: `npm test` (Vitest). CI runs the same on every push to `main`.
+Run all: `npm test` (Vitest, 18 tests). CI runs the same on every push to `main`.
 
 | # | File | Test | Covers |
 |---|---|---|---|
@@ -11,8 +11,14 @@ Run all: `npm test` (Vitest). CI runs the same on every push to `main`.
 | 5 | tests/engine.test.ts | gives no caching credit for short prefixes or sparse traffic | Caching edge cases |
 | 6 | tests/engine.test.ts | applies batch pricing only to the waiting share, and not on providers without batch | Batch lever, same-provider option |
 | 7 | tests/engine.test.ts | adds the 20% commit discount on top of the optimised spend | Commit lever |
-| 8 | tests/engine.test.ts | never recommends a model with a higher list price | Safety across all 19 models |
+| 8 | tests/engine.test.ts | never recommends a model with a higher list price | All 19 models |
 | 9 | tests/engine.test.ts | reports honest low savings for an already-efficient setup | Verdict |
 | 10 | tests/engine.test.ts | rejects unknown models and out-of-range shares | Workload schema |
-
-Planned (Dec 20): LLM intake validation (valid output passes, invalid triggers retry then fallback, unknown model rejected), fallback parser, spend cap, rate limit.
+| 11 | tests/intake.test.ts | accepts schema-valid output and normalises it for the engine | LLM output validation, inferred fields |
+| 12 | tests/intake.test.ts | rejects a model outside the priced catalog | LLM output validation |
+| 13 | tests/intake.test.ts | rejects missing fields, wrong types and empty results | LLM output validation |
+| 14 | tests/intake.test.ts | clamps out-of-range numbers instead of passing them to the engine | LLM output normalisation |
+| 15 | tests/intake.test.ts | reads the brief's example into two lines | Fallback parser (AI off) |
+| 16 | tests/intake.test.ts | converts daily volumes and returns nothing for text without volumes | Fallback parser, "2,000" thousands separator, injection text |
+| 17 | tests/guard.test.ts | refuses LLM calls once the daily cap would be exceeded | $5/day spend cap |
+| 18 | tests/guard.test.ts | rate limits per key within a window | Per-IP rate limit |
