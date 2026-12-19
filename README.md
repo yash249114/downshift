@@ -11,12 +11,19 @@ Downshift tells engineers and founders what their LLM API bill should be. Descri
 ![Report](docs/screenshots/3-report.png)
 ![Report on a phone](docs/screenshots/4-report-mobile.png)
 
+## Lighthouse (mobile, live site, 2026-12-19)
+| Page | Performance | Accessibility | Best Practices |
+|---|---|---|---|
+| Home | 98 | 100 | 100 |
+| /check | 95 | 100 | 96 |
+| Report | 96 | 100 | 100 |
+
 ## Quick start
 ```bash
 npm ci
 cp .env.example .env.local   # optional: without values the app uses an in-memory store and the fallback parser
 npm run dev                  # http://localhost:3000
-npm test                     # 18 tests: engine, LLM validation, guard
+npm test                     # 21 tests: engine, LLM validation, guard
 npm run lint && npm run typecheck
 ```
 
