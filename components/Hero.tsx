@@ -18,7 +18,7 @@ export function Hero() {
           Describe your workload in plain English. Get a line-by-line plan to cut your API spend, with every price linked to its source.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href="#how" className="rounded-full bg-ink px-6 py-3 font-medium text-paper transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+          <a href="/check" className="rounded-full bg-ink px-6 py-3 font-medium text-paper transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
             Check my bill, free
           </a>
           <a href="#levers" className="rounded-full border border-line px-6 py-3 font-medium transition hover:border-ink">
