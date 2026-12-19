@@ -1,0 +1,24 @@
+import type { Model } from "./pricing";
+
+export const TASKS = ["chat", "classification", "summarization", "codegen", "rag", "agentic"] as const;
+export type Task = (typeof TASKS)[number];
+
+export const QUALITY = ["frontier", "good_enough", "cheapest"] as const;
+export type Quality = (typeof QUALITY)[number];
+
+/** 1 = frontier, 2 = strong, 3 = basic. Lower is better. */
+export type Tier = 1 | 2 | 3;
+
+const DEFAULT: Record<Model["size"], Tier> = { flagship: 1, mid: 2, small: 3 };
+
+/**
+ * Per-task overrides, each backed by a source in MODEL_TIERS.md.
+ * Empty until benchmark sourcing is done; the default is the provider's own positioning.
+ */
+export const OVERRIDES: Partial<Record<string, Partial<Record<Task, Tier>>>> = {};
+
+export function tierFor(model: Model, task: Task): Tier {
+  return OVERRIDES[model.id]?.[task] ?? DEFAULT[model.size];
+}
+
+export const MAX_TIER: Record<Quality, Tier> = { frontier: 1, good_enough: 2, cheapest: 3 };
