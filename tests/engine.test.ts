@@ -89,3 +89,12 @@ describe("workload schema", () => {
     expect(LineSchema.safeParse(line()).success).toBe(true);
   });
 });
+
+describe("tier overrides", () => {
+  it("rates deepseek-flash as tier 2 for chat but keeps the size default elsewhere", async () => {
+    const { tierFor } = await import("../lib/tiers");
+    const { getModel } = await import("../lib/pricing");
+    expect(tierFor(getModel("deepseek-flash"), "chat")).toBe(2);
+    expect(tierFor(getModel("deepseek-flash"), "classification")).toBe(3);
+  });
+});

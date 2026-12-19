@@ -27,14 +27,19 @@ Until per-task benchmark overrides land, a model's tier is its place in its own 
 | glm-5.3 | 2 | Mid by price | same |
 | qwen3.5-9b | 3 | 9B parameters | same |
 
-## Per-task overrides (TODO Dec 21)
-Fill one row per override, then add it to `OVERRIDES` in `lib/tiers.ts`.
+## Per-task overrides
+Only one override so far. Each row needs a source and date; the code is `OVERRIDES` in `lib/tiers.ts`.
 
 | Model | Task | Tier | Benchmark / source (URL, date) | Judgment note |
 |---|---|---|---|---|
-| TODO | codegen | | e.g. SWE-bench Verified leaderboard | |
-| TODO | chat | | e.g. LMArena text leaderboard | |
-| TODO | classification | | provider eval table | |
+| deepseek-flash | chat | 2 (default 3) | LMArena text leaderboard, data dated 2026-12-17: DeepSeek-V4-Flash 1,436 vs DeepSeek-V4-Pro 1,458 and GPT-6.3 Astra 1,550. https://arena.ai/leaderboard/text | A 22-point gap to its own larger sibling is small next to the 92-point gap from Pro to the top. Flash is treated as "strong" for chat, not "basic". Arena scores are human-preference ratings for open chat, so this says nothing about code or tool use. |
+
+## Evidence that confirmed the defaults (chat only)
+Same LMArena page, 2026-12-17 (top 15 shown): GPT-6.3 Astra 1,550 (#1), Gemini 4 Carbon 1,527 (#2), Claude Fable 5.2 1,507 (#6), Claude Opus 5.5 1,504 (#8). All four are tier 1 here, which matches the defaults. The page listed no score for GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna, Claude Sonnet 5.5, Claude Haiku 5.5, Gemini 4 Hydrogen, Gemini 3.5 Flash-Lite, Mistral Large 4, Kimi K3 or GLM-5.3, and had no entry for Mistral 5 Flash, Mistral 5 Nano or Qwen3.5-9B. Those stay on provider positioning.
+
+## Not done yet
+- No code-generation, classification, RAG or agentic benchmark has been checked. Until one is, those tasks use the defaults above. TODO(you): pick a source per task (for example a SWE-bench Verified leaderboard for codegen), record URL and date here, then add the override.
+- The Arena page ranks models by human preference. It is a proxy for "good enough for chat", not a guarantee for your workload.
 
 ## Where judgment was used
 - Size equals tier across providers is a simplification. A mid model from one provider may beat a flagship from another on a given task. Overrides exist for that.

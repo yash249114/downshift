@@ -1,6 +1,6 @@
 # Tests
 
-Run all: `npm test` (Vitest, 18 tests). CI runs the same on every push to `main`.
+Run all: `npm test` (Vitest, 21 tests). CI runs the same on every push to `main`.
 
 | # | File | Test | Covers |
 |---|---|---|---|
@@ -22,3 +22,6 @@ Run all: `npm test` (Vitest, 18 tests). CI runs the same on every push to `main`
 | 16 | tests/intake.test.ts | converts daily volumes and returns nothing for text without volumes | Fallback parser, "2,000" thousands separator, injection text |
 | 17 | tests/guard.test.ts | refuses LLM calls once the daily cap would be exceeded | $5/day spend cap |
 | 18 | tests/guard.test.ts | rate limits per key within a window | Per-IP rate limit |
+| 19 | tests/guard.test.ts | rejects non-JSON content types so cross-site forms can't post | API hardening (CodeGuard review) |
+| 20 | tests/intake.test.ts | reads an exact model id with dots and keeps the full label | Fallback parser, found in live testing |
+| 21 | tests/engine.test.ts | rates deepseek-flash as tier 2 for chat but keeps the size default elsewhere | Tier override |
