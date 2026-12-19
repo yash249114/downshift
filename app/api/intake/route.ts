@@ -18,7 +18,7 @@ export async function POST(req: Request) {
   const text = body.data.text;
   const store = getStore();
 
-  if (process.env.INTAKE_ENABLED === "false" || !process.env.ANTHROPIC_API_KEY) return fallback(text, "The AI helper is off, so we used a simple parser. Check every value.");
+  if (process.env.INTAKE_ENABLED === "false" || !process.env.GEMINI_API_KEY) return fallback(text, "The AI helper is off, so we used a simple parser. Check every value.");
   if (!(await store.hit(`intake:${ipKey(req)}`, 600, 5)) || !(await store.hit(`intake-day:${ipKey(req)}`, 86_400, 30)))
     return fallback(text, "You've used the AI helper a lot in a short time, so we used a simple parser. Check every value.");
 

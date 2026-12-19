@@ -5,7 +5,7 @@ See the Mermaid diagram in [docs/DESIGN.md §3](docs/DESIGN.md). TODO(you, Dec 2
 
 ## Data flow: plain English to report
 1. User text → `POST /api/intake` (rate limit, length cap, spend reservation).
-2. Claude returns JSON constrained to the intake schema; Zod validates; one retry; else fallback parser.
+2. Gemini (free tier) returns JSON constrained to the intake schema; Zod validates; one retry; else fallback parser.
 3. Draft lines shown for review; inferred fields badged; user edits.
 4. Confirmed workload → `lib/engine.ts` (pure function) → report.
 5. Save → `POST /api/reports` recomputes on the server, stores without PII → `/r/<id>`.

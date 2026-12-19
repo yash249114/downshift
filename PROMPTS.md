@@ -1,6 +1,6 @@
 # Prompts
 
-The only LLM use is plain-English intake (`POST /api/intake`, `lib/intake/extract.ts`). Model: `claude-opus-5-5` by default (`INTAKE_MODEL`), effort `low`, `max_tokens` 2000, 15 s timeout, one retry.
+The only LLM use is plain-English intake (`POST /api/intake`, `lib/intake/extract.ts`). Model: `gemini-3.5-flash-lite` by default (`INTAKE_MODEL`), on the Gemini API free tier (checked 2026-12-19, aistudio.google.com/docs/pricing). JSON mode with `responseJsonSchema` generated from the Zod schema (`z.toJSONSchema`), thinking level `LOW`, `maxOutputTokens` 4000, 15 s timeout, no SDK retries, one retry of our own with the validation error. The daily cap still reserves the paid list price ($0.30 in, $2.50 out per 1M), so it holds if billing is ever turned on.
 
 ## System prompt
 `${catalog}` is replaced with one line per priced model: `- <id>: <name> (<provider>, <size>)`.

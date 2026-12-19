@@ -1,14 +1,17 @@
 import "server-only";
-import Anthropic from "@anthropic-ai/sdk";
-import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
+import { GoogleGenAI, ThinkingLevel } from "@google/genai";
+import { z } from "zod";
 import { getModel } from "../pricing";
 import { normalize, type Draft } from "./normalize";
 import { SYSTEM_PROMPT, userMessage } from "./prompt";
 import { IntakeOutput } from "./schema";
 
-export const INTAKE_MODEL = process.env.INTAKE_MODEL || "claude-opus-5-5";
-export const MAX_OUTPUT = 2000;
+// gemini-3.5-flash-lite is on the Gemini API free tier; we still reserve its paid price so the cap holds if billing is on.
+export const INTAKE_MODEL = process.env.INTAKE_MODEL || "gemini-3.5-flash-lite";
+export const MAX_OUTPUT = 4000;
 const TIMEOUT_MS = 15_000;
+const JSON_SCHEMA: Record<string, unknown> = { ...z.toJSONSchema(IntakeOutput) };
+delete JSON_SCHEMA.$schema;
 
 /** Worst-case USD for one call, used to reserve against the daily cap before calling. */
 export function worstCaseCost(text: string): number {
@@ -17,22 +20,29 @@ export function worstCaseCost(text: string): number {
   return (inTok * m.input + MAX_OUTPUT * m.output) / 1e6;
 }
 
-let client: Anthropic | null = null;
+let client: GoogleGenAI | null = null;
 
 async function call(text: string, feedback?: string): Promise<unknown> {
-  client ??= new Anthropic({ timeout: TIMEOUT_MS, maxRetries: 0 });
-  const msg = await client.messages.parse({
+  client ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, httpOptions: { timeout: TIMEOUT_MS, retryOptions: { attempts: 1 } } });
+  const res = await client.models.generateContent({
     model: INTAKE_MODEL,
-    max_tokens: MAX_OUTPUT,
-    system: SYSTEM_PROMPT,
-    output_config: { effort: "low", format: zodOutputFormat(IntakeOutput) },
-    messages: [
-      { role: "user", content: userMessage(text) },
-      ...(feedback ? [{ role: "user" as const, content: `Your previous answer failed validation: ${feedback}. Return corrected JSON only.` }] : []),
+    contents: [
+      { role: "user", parts: [{ text: userMessage(text) }] },
+      ...(feedback ? [{ role: "user", parts: [{ text: `Your previous answer failed validation: ${feedback}. Return corrected JSON only.` }] }] : []),
     ],
+    config: {
+      systemInstruction: SYSTEM_PROMPT,
+      responseMimeType: "application/json",
+      responseJsonSchema: JSON_SCHEMA,
+      maxOutputTokens: MAX_OUTPUT,
+      thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+      abortSignal: AbortSignal.timeout(TIMEOUT_MS),
+    },
   });
-  if (msg.stop_reason === "refusal" || msg.stop_reason === "max_tokens") throw new Error(`stop_reason=${msg.stop_reason}`);
-  return msg.parsed_output;
+  const reason = res.candidates?.[0]?.finishReason;
+  if (reason && reason !== "STOP") throw new Error(`finish_reason=${reason}`);
+  if (!res.text) throw new Error("empty response");
+  return JSON.parse(res.text);
 }
 
 /** One call, one retry with the validation error. `reserve` is asked before each call; if it refuses we stop. */

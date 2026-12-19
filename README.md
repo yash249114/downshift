@@ -20,8 +20,8 @@ npm run lint && npm run typecheck
 ### Environment variables
 | Name | Needed for | Notes |
 |---|---|---|
-| ANTHROPIC_API_KEY | AI intake | Server only |
-| INTAKE_MODEL | AI intake | Default `claude-opus-5-5` |
+| GEMINI_API_KEY | AI intake (free tier key from aistudio.google.com) | Server only |
+| INTAKE_MODEL | AI intake | Default `gemini-3.5-flash-lite` (free tier) |
 | LLM_DAILY_CAP_USD | Spend cap | Default 5 |
 | SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY | Reports, leads, limits | Server only |
 | RESEND_API_KEY, RESEND_FROM | Report email | Server only |

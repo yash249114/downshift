@@ -26,7 +26,7 @@ Working name: **Downshift** (one constant in `lib/site.ts`).
 | F1 | ≥6 providers incl. OpenAI, Anthropic, Google, Mistral, DeepSeek, one hosted open-weight; flagship, mid, smallest each | `lib/pricing.ts`: 19 models, Together AI for open-weight. DeepSeek publishes only two API models (Pro, Flash); noted in PRICING_SOURCES | Test: catalog covers 6 providers; manual check against PRICING_SOURCES |
 | F1 | Multi-line workload; provider/model, req/month, in/out tokens, task (6 types), quality (3), cached share, batch share | `LineSchema` in `lib/schema.ts` | Schema tests |
 | F1 | Form state persists across reloads | `useLocalStorage` hook, versioned key | Manual: reload keeps lines |
-| F2 | Plain-English intake via LLM, structured output, schema-validated in code | `/api/intake`, Claude structured outputs + Zod | 2+ LLM validation tests |
+| F2 | Plain-English intake via LLM, structured output, schema-validated in code | `/api/intake`, Gemini JSON schema output + Zod | 2+ LLM validation tests |
 | F2 | Review before calculation; inferred values marked | Review table with "inferred" badges; Calculate disabled until reviewed | Manual + component state |
 | F2 | Failure/timeout/invalid → manual form with clear message; works with AI off | `INTAKE_ENABLED` flag, 12 s timeout, fallback parser, then manual form | Test: invalid JSON → fallback |
 | F2 | Prompts in PROMPTS.md | `lib/intake/prompt.ts` copied verbatim | Review |
@@ -53,7 +53,7 @@ Working name: **Downshift** (one constant in `lib/site.ts`).
 flowchart LR
   U[Visitor] -->|plain English| I[/api/intake/]
   I -->|rate limit + spend reserve| G[(Supabase: rate_limits, llm_spend)]
-  I -->|structured output| C[Claude API]
+  I -->|structured output| C[Gemini API]
   C --> V{Zod valid?}
   V -- no, retry once --> C
   V -- still no / timeout / cap --> F[Fallback parser]
@@ -201,7 +201,7 @@ Per request, list cost on model *m*: `L(m) = in·p_in(m)/1e6 + out·p_out(m)/1e6
 ## 5. LLM intake
 
 - **Where.** `app/api/intake/route.ts`, Node runtime, server-only module.
-- **Model.** `claude-opus-5-5` by default (env `INTAKE_MODEL`), `effort: "low"`, `max_tokens: 2000`. Set `INTAKE_MODEL=claude-haiku-5-5` to cut cost about 40x if quality holds on the test set.
+- **Model.** `gemini-3.5-flash-lite` by default (env `INTAKE_MODEL`), free tier, thinking level LOW, `maxOutputTokens` 4000. The cap reserves its paid price.
 - **Structured output.** `client.messages.parse` with `output_config.format = zodOutputFormat(IntakeSchema)`. Model IDs are an enum, so the model cannot invent one.
 - **Validation.** Parsed output re-checked with Zod, then normalised (clamp shares, round ints). Retry once with the Zod error appended. Second failure → deterministic fallback parser (`lib/intake/fallback.ts`: regex for "40k", "2M", model keywords, task keywords). Fallback output is marked "inferred" everywhere.
 - **Cost bound.** Before each call, reserve worst case `in_tokens·p_in + max_tokens·p_out` via `reserve_llm_spend(amount, 5)`. If refused → `cap_reached`, UI switches to the form with: "The AI helper is resting until midnight UTC. The form works the same." Retry counts against the cap too. The Anthropic Console workspace spend limit is a second backstop.
