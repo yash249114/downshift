@@ -16,7 +16,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!r) return { title: "Report not found" };
   const title = r.result.verdict === "low" ? "This LLM stack is already efficient" : `${usd(r.result.annualSavings)}/yr in LLM API savings`;
   const description = `Today ${usd(r.result.current)}/mo, optimised ${usd(r.result.optimized)}/mo. Check your own bill free.`;
-  return { title, description, openGraph: { title, description, type: "website" }, twitter: { card: "summary_large_image", title, description } };
+  const url = `${siteUrl(new Request("http://x", { headers: await headers() }))}/r/${r.id}`;
+  return { title, description, alternates: { canonical: url }, openGraph: { title, description, type: "website", url }, twitter: { card: "summary_large_image", title, description } };
 }
 
 export default async function ReportPage({ params }: Props) {

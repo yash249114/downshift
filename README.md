@@ -2,11 +2,14 @@
 
 Downshift tells engineers and founders what their LLM API bill should be. Describe your workload in plain English, review what was extracted, and get a line-by-line plan: cheaper models that meet your quality bar, prompt caching, batch pricing and routing, with every price linked to its official source. Built for Meterline (fictional) as a free tool and lead source.
 
-**Live:** TODO(you): Vercel URL
+**Live:** https://downshift-mu.vercel.app
 **Demo video:** TODO(you): link
 
 ## Screenshots
-TODO(you): 3+ screenshots (landing, review step, report). Put them in `docs/screenshots/`.
+![Landing](docs/screenshots/1-landing.png)
+![Review step](docs/screenshots/2-check.png)
+![Report](docs/screenshots/3-report.png)
+![Report on a phone](docs/screenshots/4-report-mobile.png)
 
 ## Quick start
 ```bash
