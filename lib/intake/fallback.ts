@@ -1,3 +1,4 @@
+import { MODEL_IDS } from "../pricing";
 import type { Line } from "../schema";
 import type { Task } from "../tiers";
 import type { Draft } from "./normalize";
@@ -13,6 +14,10 @@ const TOKENS: Record<Task, [number, number]> = {
 };
 
 const MODEL_HINTS: [RegExp, string][] = [
+  ...MODEL_IDS.map((id): [RegExp, string] => [new RegExp(`\\b${id.replace(/[.]/g, "\\.")}\\b`, "i"), id]),
+  [/\bsol\b/i, "gpt-6.2-sol"],
+  [/\bterra\b/i, "gpt-6.1-terra"],
+  [/\bastra\b/i, "gpt-6.3-astra"],
   [/haiku/i, "claude-haiku-5-5"],
   [/sonnet/i, "claude-sonnet-5-5"],
   [/fable/i, "claude-fable-5-2"],
@@ -49,7 +54,7 @@ function first<T>(hints: [RegExp, T][], s: string): T | undefined {
 
 /** Deterministic parser used when the AI is off, over budget, or returns invalid data. Everything except volume is marked inferred. */
 export function fallbackParse(text: string): Draft {
-  const sentences = text.split(/(?<=[.;!?\n])|\b(?:and|plus|also)\b(?=\s+(?:a|an|the|another|our)?\s*\w*\s*(?:job|bot|pipeline|agent|feature|tool))/i).filter(Boolean);
+  const sentences = text.split(/(?<=[;!?\n])|(?<=\.)(?=\s)|\b(?:and|plus|also)\b(?=\s+(?:a|an|the|another|our)?\s*\w*\s*(?:job|bot|pipeline|agent|feature|tool))/i).filter(Boolean);
   const globalModel = first(MODEL_HINTS, text) ?? "gpt-6.3-astra";
   const globalQuality = /frontier|best|top|can'?t (?:drop|lose)/i.test(text) ? "frontier" : /cheap/i.test(text) ? "cheapest" : "good_enough";
   const lines: Line[] = [];

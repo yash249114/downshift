@@ -55,9 +55,17 @@ export function getStore(): Store {
   return g.__store;
 }
 
+// Without IP_SALT a public default would make hashed IPs reversible, so use a per-process secret and say so.
+let salt = process.env.IP_SALT;
+if (!salt) {
+  salt = randomBytes(16).toString("hex");
+  if (process.env.NODE_ENV === "production") console.warn("IP_SALT is not set: using a per-process salt, so rate limits reset on restart.");
+}
+
+// x-real-ip is set by the platform (Vercel, most proxies); the leftmost x-forwarded-for entry is client-controlled.
 export function ipKey(req: Request): string {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "local";
-  return createHash("sha256").update(`${process.env.IP_SALT ?? "downshift"}:${ip}`).digest("hex").slice(0, 32);
+  const ip = req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() || "local";
+  return createHash("sha256").update(`${salt}:${ip}`).digest("hex").slice(0, 32);
 }
 
 const ALPHABET = "23456789abcdefghjkmnpqrstuvwxyz";

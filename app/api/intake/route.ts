@@ -1,4 +1,4 @@
-import type { IntakeResponse } from "@/lib/api";
+import { readJson, type IntakeResponse } from "@/lib/api";
 import { extract, worstCaseCost } from "@/lib/intake/extract";
 import { fallbackParse } from "@/lib/intake/fallback";
 import { IntakeRequest } from "@/lib/intake/schema";
@@ -13,7 +13,7 @@ function fallback(text: string, message: string): Response {
 }
 
 export async function POST(req: Request) {
-  const body = IntakeRequest.safeParse(await req.json().catch(() => null));
+  const body = IntakeRequest.safeParse(await readJson(req));
   if (!body.success) return Response.json({ ok: false, message: "Describe your workload in 10 to 2,000 characters." } satisfies IntakeResponse, { status: 400 });
   const text = body.data.text;
   const store = getStore();

@@ -14,3 +14,9 @@ export const LeadRequest = z.object({
 export type IntakeResponse =
   | { ok: true; source: "llm" | "fallback"; lines: import("./schema").Line[]; inferred: Record<string, string[]>; message?: string }
   | { ok: false; message: string };
+
+// Cross-site forms can only send simple content types, so requiring JSON forces a CORS preflight we never grant.
+export function readJson(req: Request): Promise<unknown> {
+  if (!req.headers.get("content-type")?.toLowerCase().startsWith("application/json")) return Promise.resolve(null);
+  return req.json().catch(() => null);
+}
