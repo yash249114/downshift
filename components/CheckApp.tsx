@@ -98,7 +98,7 @@ export function CheckApp() {
   const label = "text-xs font-medium text-muted";
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 lg:grid-cols-[1fr_320px]">
+    <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 lg:grid-cols-[1fr_320px] [&>*]:min-w-0">
       <div className="space-y-6">
         <section aria-labelledby="describe" className="rounded-2xl border border-line bg-white p-5 shadow-sm">
           <h1 id="describe" className="text-2xl font-semibold tracking-tight">Describe your workload</h1>
@@ -136,7 +136,7 @@ export function CheckApp() {
         )}
 
         <section aria-labelledby="lines" className="space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 id="lines" className="text-lg font-semibold">Workload lines</h2>
             <div className="flex gap-2">
               <button type="button" onClick={() => setState((s) => ({ ...s, lines: SAMPLE.lines.map((l) => ({ ...l })), inferred: {} }))} className="rounded-full border border-line px-3 py-1.5 text-sm transition hover:border-ink">
@@ -159,12 +159,12 @@ export function CheckApp() {
             const err = LineSchema.safeParse(l);
             const id = (f: string) => `${l.id}-${f}`;
             return (
-              <fieldset key={l.id} className="rise rounded-2xl border border-line bg-white p-5 transition hover:shadow-md">
+              <fieldset key={l.id} className="rise min-w-0 rounded-2xl border border-line bg-white p-5 transition hover:shadow-md">
                 <legend className="sr-only">Line {i + 1}</legend>
                 <div className="flex items-center gap-3">
                   <span className="font-mono text-xs text-muted">#{i + 1}</span>
                   <label htmlFor={id("label")} className="sr-only">Name</label>
-                  <input id={id("label")} value={l.label} placeholder="e.g. Support bot" maxLength={80} onChange={(e) => update(l.id, "label", e.target.value)} className="flex-1 border-b border-transparent bg-transparent text-base font-medium focus:border-ink focus:outline-none" />
+                  <input id={id("label")} value={l.label} placeholder="e.g. Support bot" maxLength={80} onChange={(e) => update(l.id, "label", e.target.value)} className="min-w-0 flex-1 border-b border-transparent bg-transparent text-base font-medium focus:border-ink focus:outline-none" />
                   <button type="button" onClick={() => setState((s) => ({ ...s, lines: s.lines.filter((x) => x.id !== l.id) }))} className="rounded-full px-2 text-sm text-muted transition hover:bg-red-50 hover:text-red-700" aria-label={`Remove line ${i + 1}`}>
                     Remove
                   </button>
