@@ -1,6 +1,6 @@
 # Tests
 
-Run all: `npm test` (Vitest, 21 tests). CI runs the same on every push to `main`.
+Run all: `npm test` (Vitest, 23 tests). CI runs the same on every push to `main`.
 
 | # | File | Test | Covers |
 |---|---|---|---|
@@ -25,3 +25,5 @@ Run all: `npm test` (Vitest, 21 tests). CI runs the same on every push to `main`
 | 19 | tests/guard.test.ts | rejects non-JSON content types so cross-site forms can't post | API hardening (CodeGuard review) |
 | 20 | tests/intake.test.ts | reads an exact model id with dots and keeps the full label | Fallback parser, found in live testing |
 | 21 | tests/engine.test.ts | rates deepseek-flash as tier 2 for chat but keeps the size default elsewhere | Tier override |
+| 22 | tests/engine.test.ts | prices today's bill with existing caching and batch, and credits neither as a new saving | Levers the team already uses |
+| 23 | tests/engine.test.ts | still adds up exactly and never goes negative when levers are already on | No double counting, all models |

@@ -212,6 +212,16 @@ export function CheckApp() {
                     <label htmlFor={id("batch")} className={label}>Requests that can wait 24 h: <span className="font-mono text-ink">{Math.round(l.batchShare * 100)}%</span>{inf.has("batchShare") && <Badge />}</label>
                     <input id={id("batch")} type="range" min={0} max={100} step={5} value={Math.round(l.batchShare * 100)} onChange={(e) => update(l.id, "batchShare", Number(e.target.value) / 100)} className="mt-3 w-full accent-[var(--color-save)]" />
                   </div>
+                  <div className="flex flex-wrap gap-x-6 gap-y-2 sm:col-span-2">
+                    <label className="flex items-center gap-2 text-sm text-ink">
+                      <input type="checkbox" checked={l.alreadyCaching ?? false} onChange={(e) => update(l.id, "alreadyCaching", e.target.checked)} className="size-4 accent-[var(--color-save)]" />
+                      We already use prompt caching
+                    </label>
+                    <label className="flex items-center gap-2 text-sm text-ink">
+                      <input type="checkbox" checked={l.alreadyBatching ?? false} onChange={(e) => update(l.id, "alreadyBatching", e.target.checked)} className="size-4 accent-[var(--color-save)]" />
+                      We already use the batch API
+                    </label>
+                  </div>
                 </div>
                 {!err.success && <p className="mt-3 text-sm text-red-700">Check this line: {err.error.issues[0]?.path.join(".")} {err.error.issues[0]?.message}</p>}
               </fieldset>

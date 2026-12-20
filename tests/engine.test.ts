@@ -82,6 +82,27 @@ describe("cost engine", () => {
   });
 });
 
+describe("levers the team already uses", () => {
+  it("prices today's bill with existing caching and batch, and credits neither as a new saving", () => {
+    const l = line({ quality: "frontier", modelId: "claude-opus-5-5" });
+    const fresh = analyzeLine(l);
+    const done = analyzeLine({ ...l, alreadyCaching: true, alreadyBatching: true });
+    expect(done.stages.baseline).toBeLessThan(fresh.stages.baseline);
+    expect(done.savings.caching).toBeCloseTo(0, 9);
+    expect(done.savings.batch).toBeCloseTo(0, 9);
+    expect(done.stages.batch).toBeCloseTo(fresh.stages.batch, 9); // same optimised end state
+  });
+
+  it("still adds up exactly and never goes negative when levers are already on", () => {
+    for (const m of MODELS) {
+      const r = analyzeLine(line({ modelId: m.id, alreadyCaching: true, alreadyBatching: true }));
+      const sum = LEVER_ORDER.reduce((s, k) => s + r.savings[k], 0);
+      expect(sum).toBeCloseTo(r.stages.baseline - r.stages.commit, 9);
+      for (const k of LEVER_ORDER) expect(r.savings[k]).toBeGreaterThanOrEqual(-1e-9);
+    }
+  });
+});
+
 describe("workload schema", () => {
   it("rejects unknown models and out-of-range shares", () => {
     expect(LineSchema.safeParse(line({ modelId: "gpt-99" as never })).success).toBe(false);

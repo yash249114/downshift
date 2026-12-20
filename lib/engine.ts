@@ -121,20 +121,41 @@ export function analyzeLine(line: Line, opts: { sameProvider?: boolean } = {}): 
   const ranked = [...pool].sort((a, b) => effective(a, line) - effective(b, line));
   const target = ranked[0] ?? current;
 
-  const router = pickRouter(target, line);
-  const r = router ? ROUTING_SHARE[line.task] : 0;
-  const segs: Segment[] = router ? [{ model: target, share: 1 - r }, { model: router, share: r }] : [{ model: target, share: 1 }];
+  // Price every stage with the levers the team already uses, so those are counted in today's bill and never as savings.
+  const has = { cache: line.alreadyCaching ?? false, batch: line.alreadyBatching ?? false };
+  const cost = (g: Segment[], cache: boolean, batched: boolean) =>
+    g.reduce((s, x) => {
+      const req = cache ? cachedCost(x.model, line, R * x.share) : listCost(x.model, line.inTokens, line.outTokens);
+      return s + R * x.share * (batched ? batchCost(x.model, req, line.batchShare) : req);
+    }, 0);
 
-  const baseline = R * listCost(current, line.inTokens, line.outTokens);
-  const downgrade = R * listCost(target, line.inTokens, line.outTokens);
-  const routing = segs.reduce((s, g) => s + R * g.share * listCost(g.model, line.inTokens, line.outTokens), 0);
-  const perReqCached = segs.map((g) => cachedCost(g.model, line, R * g.share));
-  const caching = segs.reduce((s, g, i) => s + R * g.share * perReqCached[i], 0);
-  const batch = segs.reduce((s, g, i) => s + R * g.share * batchCost(g.model, perReqCached[i], line.batchShare), 0);
+  const baseline = cost([{ model: current, share: 1 }], has.cache, has.batch);
+  let pick = target;
+  let downgrade = cost([{ model: pick, share: 1 }], has.cache, has.batch);
+  // A model that is cheaper at list price can be dearer once today's discounts count; then keep the current one.
+  if (downgrade > baseline) {
+    pick = current;
+    downgrade = baseline;
+  }
+  let segs: Segment[] = [{ model: pick, share: 1 }];
+  const router = pickRouter(pick, line);
+  let r = router ? ROUTING_SHARE[line.task] : 0;
+  let routing = downgrade;
+  if (router) {
+    const mix: Segment[] = [{ model: pick, share: 1 - r }, { model: router, share: r }];
+    const mixed = cost(mix, has.cache, has.batch);
+    if (mixed < downgrade) {
+      segs = mix;
+      routing = mixed;
+    } else r = 0;
+  }
+  const routedTo = r > 0 ? router : null;
+  const caching = cost(segs, true, has.batch);
+  const batch = cost(segs, true, true);
   const commit = batch * (1 - COMMIT_DISCOUNT);
 
-  if (line.cachedShare > 0 && segs.every((g) => g.model.cacheRead === null)) notes.push(`${target.name} has no published prompt-caching price.`);
-  if (line.batchShare > 0 && segs.every((g) => g.model.batch === null)) notes.push(`${target.provider} has no batch discount, so waiting traffic saves nothing here.`);
+  if (line.cachedShare > 0 && segs.every((g) => g.model.cacheRead === null)) notes.push(`${pick.name} has no published prompt-caching price.`);
+  if (line.batchShare > 0 && segs.every((g) => g.model.batch === null)) notes.push(`${pick.provider} has no batch discount, so waiting traffic saves nothing here.`);
 
   const options: Option[] = ranked.slice(0, 3).map((m) => {
     const t = tierFor(m, line.task);
@@ -142,16 +163,19 @@ export function analyzeLine(line: Line, opts: { sameProvider?: boolean } = {}): 
     return { modelId: m.id, monthly: effective(m, line), tier: t, tradeoff: `${tierName[t]} tier for ${line.task}, ${sw}` };
   });
 
+  if (has.cache) notes.push("You already cache this prompt, so today's bill uses cached rates and caching adds no new saving.");
+  if (has.batch) notes.push("You already batch the traffic that can wait, so batch adds no new saving.");
+
   const reason =
-    target.id === current.id
+    pick.id === current.id
       ? `${current.name} is already the cheapest model that meets your "${line.quality.replace("_", " ")}" bar for ${line.task}.`
-      : `${target.name} meets your "${line.quality.replace("_", " ")}" bar for ${line.task} (${tierName[tierFor(target, line.task)]} tier) at a lower price than ${current.name}.`;
+      : `${pick.name} meets your "${line.quality.replace("_", " ")}" bar for ${line.task} (${tierName[tierFor(pick, line.task)]} tier) at a lower price than ${current.name}.`;
 
   const stages = { baseline, downgrade, routing, caching, batch, commit };
   return {
     lineId: line.id,
     current: { modelId: current.id, monthly: baseline, tier: curTier },
-    recommended: { modelId: target.id, routedTo: router?.id ?? null, routedShare: r },
+    recommended: { modelId: pick.id, routedTo: routedTo?.id ?? null, routedShare: r },
     stages,
     savings: {
       downgrade: baseline - downgrade,

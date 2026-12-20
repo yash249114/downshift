@@ -13,6 +13,10 @@ export const LineSchema = z.object({
   quality: z.enum(QUALITY),
   cachedShare: z.number().min(0).max(1),
   batchShare: z.number().min(0).max(1),
+  /** The team already caches this prefix today, so caching is in the bill, not a saving. */
+  alreadyCaching: z.boolean().optional(),
+  /** The team already sends the waiting share through the batch API today. */
+  alreadyBatching: z.boolean().optional(),
 });
 export type Line = z.infer<typeof LineSchema>;
 

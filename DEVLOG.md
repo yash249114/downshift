@@ -13,3 +13,6 @@ Built the whole MVP in one day, by choice (the plan had spread it over Dec 19 to
 - **Deploy:** live on Vercel with Supabase and Resend; checked from the PC with a real report, lead and email.
 - **Bugs found by testing:** the parser read "2,000" as 2 and cut a model id at its dot (`805ef92`); /check overflowed on 375px phones (`b37e800`); the tunnel from the build container failed because its network blocked Cloudflare, so the app was tested on the PC instead.
 - **Docs:** architecture, prompts with real failures, tier evidence from LMArena (data dated 2026-12-17), a Together batch pricing check, and draft GTM, unit economics, metrics and landing copy. Customer calls, hours and the retro are still mine to write.
+
+## 2026-12-20
+- **Engine: levers the team already uses.** "Spend today" was priced at list rates, so a team that already caches or batches saw its bill overstated and was credited savings it already had. Each line now has two checkboxes, "We already use prompt caching" and "We already use the batch API". Every stage is priced with the levers already on, so they are counted in today's bill and add no new saving. If a cheaper-at-list model or a routing split costs more once today's discounts count, the engine keeps the current setup. Two new tests (23 in total).

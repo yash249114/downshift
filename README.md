@@ -23,7 +23,7 @@ Downshift tells engineers and founders what their LLM API bill should be. Descri
 npm ci
 cp .env.example .env.local   # optional: without values the app uses an in-memory store and the fallback parser
 npm run dev                  # http://localhost:3000
-npm test                     # 21 tests: engine, LLM validation, guard
+npm test                     # 23 tests: engine, LLM validation, guard
 npm run lint && npm run typecheck
 ```
 
