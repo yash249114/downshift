@@ -16,3 +16,6 @@ Built the whole MVP in one day, by choice (the plan had spread it over Dec 19 to
 
 ## 2026-12-20
 - **Engine: levers the team already uses.** "Spend today" was priced at list rates, so a team that already caches or batches saw its bill overstated and was credited savings it already had. Each line now has two checkboxes, "We already use prompt caching" and "We already use the batch API". Every stage is priced with the levers already on, so they are counted in today's bill and add no new saving. If a cheaper-at-list model or a routing split costs more once today's discounts count, the engine keeps the current setup. Two new tests (23 in total).
+
+## 2026-12-21
+- **Tiers: code generation now has benchmark evidence.** Checked the Code Arena WebDev leaderboard (data dated 2026-12-18) and set codegen tiers by score: tier 1 at 1,800+, tier 2 at 1,700-1,799. Two overrides follow: DeepSeek Flash rises to tier 2 for code (1,710), and Gemini 4 Carbon drops to tier 2 for code (1,757, level with the mid models). Five other catalog models on the page match their defaults. MODEL_TIERS.md has the table, the band rule and its limits. One new test (24 in total).

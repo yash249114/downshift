@@ -13,10 +13,12 @@ const DEFAULT: Record<Model["size"], Tier> = { flagship: 1, mid: 2, small: 3 };
 
 /**
  * Per-task overrides, each backed by a source in MODEL_TIERS.md.
- * The default is the provider's own positioning. Only deepseek-flash chat is overridden so far (LMArena, 2026-12-17).
+ * The default is the provider's own positioning. Chat: LMArena text, 2026-12-17.
+ * Codegen: Code Arena WebDev, 2026-12-18 (tier 1 at 1,800+, tier 2 at 1,700-1,799).
  */
 export const OVERRIDES: Partial<Record<string, Partial<Record<Task, Tier>>>> = {
-  "deepseek-flash": { chat: 2 },
+  "deepseek-flash": { chat: 2, codegen: 2 },
+  "gemini-4-carbon": { codegen: 2 },
 };
 
 export function tierFor(model: Model, task: Task): Tier {

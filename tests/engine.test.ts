@@ -118,4 +118,13 @@ describe("tier overrides", () => {
     expect(tierFor(getModel("deepseek-flash"), "chat")).toBe(2);
     expect(tierFor(getModel("deepseek-flash"), "classification")).toBe(3);
   });
+
+  it("uses Code Arena WebDev bands for codegen: Carbon is strong, not frontier", async () => {
+    const { tierFor } = await import("../lib/tiers");
+    const { getModel } = await import("../lib/pricing");
+    expect(tierFor(getModel("gemini-4-carbon"), "codegen")).toBe(2);
+    expect(tierFor(getModel("gemini-4-carbon"), "chat")).toBe(1);
+    expect(tierFor(getModel("deepseek-flash"), "codegen")).toBe(2);
+    expect(tierFor(getModel("claude-opus-5-5"), "codegen")).toBe(1);
+  });
 });
