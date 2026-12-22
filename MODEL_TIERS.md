@@ -12,7 +12,9 @@ Until per-task benchmark overrides land, a model's tier is its place in its own 
 | gpt-6.1-terra | 2 | Mid of lineup by price | same |
 | gpt-6-luna | 3 | Smallest | same |
 | claude-fable-5-2 | 1 | "For demanding reasoning and long-horizon agentic work" | https://platform.claude.com/docs/en/about-claude/pricing |
+| claude-opus-5-6 | 1 | "For long-running agentic coding and knowledge work" (added 2026-12-22) | same |
 | claude-opus-5-5 | 1 | "For long-running agentic coding and knowledge work" | same |
+| claude-sonnet-5-6 | 2 | "The best combination of speed and intelligence" (added 2026-12-22) | same |
 | claude-sonnet-5-5 | 2 | "The best combination of speed and intelligence" | same |
 | claude-haiku-5-5 | 3 | "For high-volume, latency-sensitive tasks such as classification, extraction, and routing" | same |
 | gemini-4-carbon | 1 | "Our most capable reasoning model" | https://aistudio.google.com/docs/pricing |
@@ -52,7 +54,7 @@ Code Arena WebDev, https://arena.ai/leaderboard/code/webdev, data dated 2026-12-
 | gpt-6.2-sol | GPT-6.2 Sol (Max) | 1,755 | 2, matches default |
 | deepseek-flash | DeepSeek-V4.1-Flash-20261214 (Max) | 1,710 | 2, override (default 3) |
 
-Not scored on the page's ranked lists: GPT-6.1 Terra, GPT-6 Luna, Claude Haiku 5.5, Gemini 4 Hydrogen, Gemini 3.5 Flash-Lite, all Mistral models, DeepSeek V4 Pro, Kimi K3, GLM-5.3 and Qwen3.5 9B. They keep the default.
+Not scored on the page's ranked lists: Claude Opus 5.6 and Sonnet 5.6 (released after the Dec 18 data), GPT-6.1 Terra, GPT-6 Luna, Claude Haiku 5.5, Gemini 4 Hydrogen, Gemini 3.5 Flash-Lite, all Mistral models, DeepSeek V4 Pro, Kimi K3, GLM-5.3 and Qwen3.5 9B. They keep the default.
 
 Judgment: the band edges (1,800 and 1,700) are mine. They follow the gaps on the page: GPT-6.3 Astra leads by 123 points, Opus 5.5 and Fable 5.2 sit together near 1,818, and the next group sits at 1,750 to 1,777. Arena runs most models at their highest reasoning effort (Max or xHigh), so a team on a lower effort setting may see lower quality than these scores suggest. WebDev covers building web apps, not every kind of code.
 

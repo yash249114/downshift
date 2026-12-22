@@ -11,7 +11,7 @@ Run all: `npm test` (Vitest, 24 tests). CI runs the same on every push to `main`
 | 5 | tests/engine.test.ts | gives no caching credit for short prefixes or sparse traffic | Caching edge cases |
 | 6 | tests/engine.test.ts | applies batch pricing only to the waiting share, and not on providers without batch | Batch lever, same-provider option |
 | 7 | tests/engine.test.ts | adds the 20% commit discount on top of the optimised spend | Commit lever |
-| 8 | tests/engine.test.ts | never recommends a model with a higher list price | All 19 models |
+| 8 | tests/engine.test.ts | never recommends a model with a higher list price | All 21 models |
 | 9 | tests/engine.test.ts | reports honest low savings for an already-efficient setup | Verdict |
 | 10 | tests/engine.test.ts | rejects unknown models and out-of-range shares | Workload schema |
 | 11 | tests/intake.test.ts | accepts schema-valid output and normalises it for the engine | LLM output validation, inferred fields |

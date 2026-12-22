@@ -18,7 +18,7 @@ export interface Model {
   source: string;
 }
 
-export const CHECKED = "2026-12-19";
+export const CHECKED = "2026-12-22";
 
 const SRC = {
   openai: "https://developers.openai.com/api/docs/pricing",
@@ -38,7 +38,9 @@ export const MODELS: readonly Model[] = [
   m({ id: "gpt-6-luna", provider: "openai", name: "GPT-6 Luna", size: "small", input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125, batch: 0.5 }),
 
   m({ id: "claude-fable-5-2", provider: "anthropic", name: "Claude Fable 5.2", size: "flagship", input: 8, output: 40, cacheRead: 0.2, cacheWrite: 10, batch: 0.5 }),
+  m({ id: "claude-opus-5-6", provider: "anthropic", name: "Claude Opus 5.6", size: "flagship", input: 4, output: 20, cacheRead: 0.2, cacheWrite: 5, batch: 0.5 }),
   m({ id: "claude-opus-5-5", provider: "anthropic", name: "Claude Opus 5.5", size: "flagship", input: 4, output: 20, cacheRead: 0.2, cacheWrite: 5, batch: 0.5 }),
+  m({ id: "claude-sonnet-5-6", provider: "anthropic", name: "Claude Sonnet 5.6", size: "mid", input: 2, output: 10, cacheRead: 0.1, cacheWrite: 2.5, batch: 0.5 }),
   m({ id: "claude-sonnet-5-5", provider: "anthropic", name: "Claude Sonnet 5.5", size: "mid", input: 2, output: 10, cacheRead: 0.1, cacheWrite: 2.5, batch: 0.5 }),
   m({ id: "claude-haiku-5-5", provider: "anthropic", name: "Claude Haiku 5.5", size: "small", input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125, batch: 0.5 }),
 

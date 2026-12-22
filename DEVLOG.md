@@ -19,3 +19,6 @@ Built the whole MVP in one day, by choice (the plan had spread it over Dec 19 to
 
 ## 2026-12-21
 - **Tiers: code generation now has benchmark evidence.** Checked the Code Arena WebDev leaderboard (data dated 2026-12-18) and set codegen tiers by score: tier 1 at 1,800+, tier 2 at 1,700-1,799. Two overrides follow: DeepSeek Flash rises to tier 2 for code (1,710), and Gemini 4 Carbon drops to tier 2 for code (1,757, level with the mid models). Five other catalog models on the page match their defaults. MODEL_TIERS.md has the table, the band rule and its limits. One new test (24 in total).
+
+## 2026-12-22
+- **Pricing re-check before the deadline.** Re-read all six official pricing pages and updated every "checked" date to 2026-12-22. No price changed. Anthropic now lists Claude Opus 5.6 and Sonnet 5.6 at the same prices as 5.5, so both are in the catalog (21 models) with tiers from Anthropic's own positioning. Kimi K3.1 Pro on Together is noted in PRICING_SOURCES.md but not added yet. Gemini's 1.25x cache-write charge from 2027-01-12 is recorded.
