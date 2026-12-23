@@ -157,7 +157,13 @@ export function analyzeLine(line: Line, opts: { sameProvider?: boolean } = {}): 
   if (line.cachedShare > 0 && segs.every((g) => g.model.cacheRead === null)) notes.push(`${pick.name} has no published prompt-caching price.`);
   if (line.batchShare > 0 && segs.every((g) => g.model.batch === null)) notes.push(`${pick.provider} has no batch discount, so waiting traffic saves nothing here.`);
 
-  const options: Option[] = ranked.slice(0, 3).map((m) => {
+  // Same provider, tier and cost (e.g. Opus 5.6 and 5.5) is one choice for the reader, so list the newer one only.
+  const seen = new Set<string>();
+  const distinct = ranked.filter((m) => {
+    const k = `${m.provider}|${tierFor(m, line.task)}|${effective(m, line).toFixed(6)}`;
+    return !seen.has(k) && seen.add(k);
+  });
+  const options: Option[] = distinct.slice(0, 3).map((m) => {
     const t = tierFor(m, line.task);
     const sw = m.provider === current.provider ? "same provider" : `switch to ${m.provider}`;
     return { modelId: m.id, monthly: effective(m, line), tier: t, tradeoff: `${tierName[t]} tier for ${line.task}, ${sw}` };

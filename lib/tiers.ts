@@ -19,6 +19,10 @@ const DEFAULT: Record<Model["size"], Tier> = { flagship: 1, mid: 2, small: 3 };
 export const OVERRIDES: Partial<Record<string, Partial<Record<Task, Tier>>>> = {
   "deepseek-flash": { chat: 2, codegen: 2 },
   "gemini-4-carbon": { codegen: 2 },
+  // Codegen tier 1 needs a Code Arena score of 1,800+. These flagships are not in its top 15 (all 1,732+), so they cap at tier 2.
+  "mistral-large-4": { codegen: 2 },
+  "deepseek-v4-pro": { codegen: 2 },
+  "kimi-k3": { codegen: 2 },
 };
 
 export function tierFor(model: Model, task: Task): Tier {

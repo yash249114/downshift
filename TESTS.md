@@ -1,6 +1,6 @@
 # Tests
 
-Run all: `npm test` (Vitest, 24 tests). CI runs the same on every push to `main`.
+Run all: `npm test` (Vitest, 25 tests). CI runs the same on every push to `main`.
 
 | # | File | Test | Covers |
 |---|---|---|---|
@@ -28,3 +28,4 @@ Run all: `npm test` (Vitest, 24 tests). CI runs the same on every push to `main`
 | 22 | tests/engine.test.ts | prices today's bill with existing caching and batch, and credits neither as a new saving | Levers the team already uses |
 | 23 | tests/engine.test.ts | still adds up exactly and never goes negative when levers are already on | No double counting, all models |
 | 24 | tests/engine.test.ts | uses Code Arena WebDev bands for codegen: Carbon is strong, not frontier | Codegen tier overrides |
+| 25 | tests/engine.test.ts | sends a must-stay-frontier code line only to models with a 1,800+ coding score | Codegen frontier needs evidence, all models |

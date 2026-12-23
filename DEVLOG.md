@@ -22,3 +22,6 @@ Built the whole MVP in one day, by choice (the plan had spread it over Dec 19 to
 
 ## 2026-12-22
 - **Pricing re-check before the deadline.** Re-read all six official pricing pages and updated every "checked" date to 2026-12-22. No price changed. Anthropic now lists Claude Opus 5.6 and Sonnet 5.6 at the same prices as 5.5, so both are in the catalog (21 models) with tiers from Anthropic's own positioning. Kimi K3.1 Pro on Together is noted in PRICING_SOURCES.md but not added yet. Gemini's 1.25x cache-write charge from 2027-01-12 is recorded.
+
+## 2026-12-23
+- **Tiers: "frontier for code" now needs evidence.** A check run showed a "must stay frontier" code line on Claude Fable 5.2 being sent to Mistral Large 4, then DeepSeek V4 Pro and Kimi K3, none of which is near the top of Code Arena WebDev. Their flagship default made them tier 1. They are not in the board's top 15 (all 1,732+), so they now cap at tier 2 for code. The same line now goes to Claude Opus 5.6 or 5.5. One new test checks every model (25 in total). The top-three options also skip a model that matches one already listed on provider, tier and cost, so Opus 5.6 and 5.5 no longer take two of the three slots.

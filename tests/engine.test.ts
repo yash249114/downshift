@@ -127,4 +127,12 @@ describe("tier overrides", () => {
     expect(tierFor(getModel("deepseek-flash"), "codegen")).toBe(2);
     expect(tierFor(getModel("claude-opus-5-5"), "codegen")).toBe(1);
   });
+
+  it("sends a must-stay-frontier code line only to models with a 1,800+ coding score", () => {
+    const evidenced = new Set(["gpt-6.3-astra", "claude-opus-5-5", "claude-opus-5-6", "claude-fable-5-2"]);
+    for (const m of MODELS) {
+      const r = analyzeLine(line({ modelId: m.id, task: "codegen", quality: "frontier" }));
+      if (r.recommended.modelId !== m.id) expect(evidenced.has(r.recommended.modelId)).toBe(true);
+    }
+  });
 });
