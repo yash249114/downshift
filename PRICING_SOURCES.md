@@ -26,7 +26,7 @@ Re-check every row before submission and update the date.
 - gemini-4-carbon: input $4.00 / output $20.00 — https://aistudio.google.com/docs/pricing — checked 2026-12-22
 - gemini-4-hydrogen: input $1.50 / output $7.50 — https://aistudio.google.com/docs/pricing — checked 2026-12-22
 - gemini-3.5-flash-lite: input $0.30 / output $2.50 — https://aistudio.google.com/docs/pricing — checked 2026-12-22
-- Context caching (read): $0.20 / $0.075 / $0.03; implicit caching, no write surcharge until 2027-01-12 (then 1.25x input) — https://aistudio.google.com/docs/pricing — checked 2026-12-22
+- Context caching (read): $0.20 / $0.075 / $0.03; implicit caching, no write surcharge until 2027-01-12 (then 1.25x input: $5.00 / $1.875 for Carbon / Hydrogen, applied by the engine from that date; Flash-Lite unchanged) — https://aistudio.google.com/docs/pricing — checked 2026-12-22
 - Batch: 50% cost reduction — https://aistudio.google.com/docs/pricing — checked 2026-12-22
 
 ## Mistral

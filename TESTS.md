@@ -1,6 +1,6 @@
 # Tests
 
-Run all: `npm test` (Vitest, 25 tests). CI runs the same on every push to `main`.
+Run all: `npm test` (Vitest, 26 tests). CI runs the same on every push to `main`.
 
 | # | File | Test | Covers |
 |---|---|---|---|
@@ -29,3 +29,4 @@ Run all: `npm test` (Vitest, 25 tests). CI runs the same on every push to `main`
 | 23 | tests/engine.test.ts | still adds up exactly and never goes negative when levers are already on | No double counting, all models |
 | 24 | tests/engine.test.ts | uses Code Arena WebDev bands for codegen: Carbon is strong, not frontier | Codegen tier overrides |
 | 25 | tests/engine.test.ts | sends a must-stay-frontier code line only to models with a 1,800+ coding score | Codegen frontier needs evidence, all models |
+| 26 | tests/engine.test.ts | prices Gemini 4 cache writes at 1.25x input from 2027-01-12, and not before | Announced price change takes effect on its date only |

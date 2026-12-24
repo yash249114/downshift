@@ -54,6 +54,16 @@ describe("cost engine", () => {
     expect(cachedCost(m, sparse, 500)).toBe(listCost(m, sparse.inTokens, sparse.outTokens));
   });
 
+  it("prices Gemini 4 cache writes at 1.25x input from 2027-01-12, and not before", () => {
+    const g = getModel("gemini-4-carbon");
+    const l = line({ modelId: g.id, requestsPerMonth: 17_280 }); // two requests per 5-minute window, so half the cached prefix is written
+    const before = cachedCost(g, l, 17_280, new Date("2027-01-11T12:00:00Z"));
+    const after = cachedCost(g, l, 17_280, new Date("2027-01-12T00:00:00Z"));
+    expect(after - before).toBeCloseTo(0.5 * 2100 * (5 - 4) / 1e6, 10);
+    const lite = getModel("gemini-3.5-flash-lite");
+    expect(cachedCost(lite, l, 17_280, new Date("2027-02-01"))).toBe(cachedCost(lite, l, 17_280, new Date("2026-12-24")));
+  });
+
   it("applies batch pricing only to the waiting share, and not on providers without batch", () => {
     const ds = analyzeLine(line({ modelId: "deepseek-flash", quality: "cheapest", cachedShare: 0, task: "classification" }), { sameProvider: true });
     expect(ds.recommended.modelId).toBe("deepseek-flash");

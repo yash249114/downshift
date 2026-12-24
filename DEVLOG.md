@@ -25,3 +25,6 @@ Built the whole MVP in one day, by choice (the plan had spread it over Dec 19 to
 
 ## 2026-12-23
 - **Tiers: "frontier for code" now needs evidence.** A check run showed a "must stay frontier" code line on Claude Fable 5.2 being sent to Mistral Large 4, then DeepSeek V4 Pro and Kimi K3, none of which is near the top of Code Arena WebDev. Their flagship default made them tier 1. They are not in the board's top 15 (all 1,732+), so they now cap at tier 2 for code. The same line now goes to Claude Opus 5.6 or 5.5. One new test checks every model (25 in total). The top-three options also skip a model that matches one already listed on provider, tier and cost, so Opus 5.6 and 5.5 no longer take two of the three slots.
+
+## 2026-12-24
+- **Pricing: Gemini's announced cache-write charge now applies on its date.** Google's pricing page says cache writes on Gemini 4 models cost 1.25x base input from 2027-01-12; until now that was only noted in PRICING_SOURCES.md, and the engine priced writes at plain input. A model can now carry an announced cache-write price with a start date, and the engine uses it for any report made on or after that date: $5.00 for Gemini 4 Carbon and $1.875 for Gemini 4 Hydrogen per 1M written tokens. Gemini 3.5 Flash-Lite is not a Gemini 4 model and is unchanged. One new test checks Jan 11 against Jan 12 (26 in total).

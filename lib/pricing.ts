@@ -13,6 +13,8 @@ export interface Model {
   cacheRead: number | null;
   /** USD per 1M tokens written to cache; null = writes billed at normal input rate */
   cacheWrite: number | null;
+  /** a cache-write price the provider has announced, from an ISO date on */
+  cacheWriteFrom?: { date: string; price: number };
   /** price multiplier for batch/async traffic; null = no batch API */
   batch: number | null;
   source: string;
@@ -44,8 +46,8 @@ export const MODELS: readonly Model[] = [
   m({ id: "claude-sonnet-5-5", provider: "anthropic", name: "Claude Sonnet 5.5", size: "mid", input: 2, output: 10, cacheRead: 0.1, cacheWrite: 2.5, batch: 0.5 }),
   m({ id: "claude-haiku-5-5", provider: "anthropic", name: "Claude Haiku 5.5", size: "small", input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125, batch: 0.5 }),
 
-  m({ id: "gemini-4-carbon", provider: "google", name: "Gemini 4 Carbon", size: "flagship", input: 4, output: 20, cacheRead: 0.2, cacheWrite: null, batch: 0.5 }),
-  m({ id: "gemini-4-hydrogen", provider: "google", name: "Gemini 4 Hydrogen", size: "mid", input: 1.5, output: 7.5, cacheRead: 0.075, cacheWrite: null, batch: 0.5 }),
+  m({ id: "gemini-4-carbon", provider: "google", name: "Gemini 4 Carbon", size: "flagship", input: 4, output: 20, cacheRead: 0.2, cacheWrite: null, cacheWriteFrom: { date: "2027-01-12", price: 5 }, batch: 0.5 }),
+  m({ id: "gemini-4-hydrogen", provider: "google", name: "Gemini 4 Hydrogen", size: "mid", input: 1.5, output: 7.5, cacheRead: 0.075, cacheWrite: null, cacheWriteFrom: { date: "2027-01-12", price: 1.875 }, batch: 0.5 }),
   m({ id: "gemini-3.5-flash-lite", provider: "google", name: "Gemini 3.5 Flash-Lite", size: "small", input: 0.3, output: 2.5, cacheRead: 0.03, cacheWrite: null, batch: 0.5 }),
 
   m({ id: "mistral-large-4", provider: "mistral", name: "Mistral Large 4", size: "flagship", input: 0.7, output: 2.1, cacheRead: 0.07, cacheWrite: null, batch: 0.5 }),
@@ -67,4 +69,11 @@ export function getModel(id: string): Model {
   const x = byId.get(id);
   if (!x) throw new Error(`Unknown model: ${id}`);
   return x;
+}
+
+/** Price per 1M tokens written to cache on a given day. */
+export function cacheWritePrice(m: Model, on: Date = new Date()): number {
+  const next = m.cacheWriteFrom;
+  if (next && on.toISOString().slice(0, 10) >= next.date) return next.price;
+  return m.cacheWrite ?? m.input;
 }

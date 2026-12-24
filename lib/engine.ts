@@ -1,4 +1,4 @@
-import { MODELS, getModel, type Model } from "./pricing";
+import { MODELS, cacheWritePrice, getModel, type Model } from "./pricing";
 import { MAX_TIER, tierFor, type Task, type Tier } from "./tiers";
 import type { Line, Workload } from "./schema";
 
@@ -61,13 +61,13 @@ export function listCost(m: Model, inTok: number, outTok: number): number {
 }
 
 /** Per-request cost with prompt caching on `requests` monthly requests. Never above list cost. */
-export function cachedCost(m: Model, line: Line, requests: number): number {
+export function cachedCost(m: Model, line: Line, requests: number, on: Date = new Date()): number {
   const list = listCost(m, line.inTokens, line.outTokens);
   const cached = Math.round(line.cachedShare * line.inTokens);
   if (m.cacheRead === null || cached < MIN_CACHE_TOKENS || requests <= 0) return list;
   const perWindow = requests / CACHE_WINDOWS_PER_MONTH;
   const writeShare = Math.min(1, 1 / perWindow);
-  const writePrice = m.cacheWrite ?? m.input;
+  const writePrice = cacheWritePrice(m, on);
   const cost =
     perM(line.inTokens - cached, m.input) +
     writeShare * perM(cached, writePrice) +
